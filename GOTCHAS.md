@@ -20,3 +20,13 @@
 ## WSL
 - Ubuntu has no browser: export BROWSER="explorer.exe" in ~/.bashrc.
 - Group changes (docker group) need wsl --shutdown to apply.
+
+## Tailscale + Caddy sidecar
+- Set TS_SOCKET=/var/run/tailscale/tailscaled.sock or Caddy gets a symlink to its own empty /tmp.
+- Enable HTTPS Certificates (admin > DNS) or cert requests fail; Caddy falls back to Let's Encrypt and gets NXDOMAIN.
+- Caddyfile: tls { get_certificate tailscale }
+- First Tailscale cert can take a few minutes. Let it finish.
+- network_mode: service:tailscale binds to the container ID. Recreate caddy whenever tailscale is recreated.
+- After changing .env: docker compose up -d --force-recreate (restart doesn't reread .env).
+- Auth keys are shown once; copy with the button. "API key does not exist" = truncated/wrong key.
+- Pasting multi-line commands: docker compose up can swallow the following lines. Use && or run one at a time.
