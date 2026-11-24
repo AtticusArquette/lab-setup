@@ -30,3 +30,6 @@
 - After changing .env: docker compose up -d --force-recreate (restart doesn't reread .env).
 - Auth keys are shown once; copy with the button. "API key does not exist" = truncated/wrong key.
 - Pasting multi-line commands: docker compose up can swallow the following lines. Use && or run one at a time.
+
+## Surfshark + Tailscale
+- Don't run both on Windows: Surfshark knocks Tailscale offline. Use one at a time (app bypass is the only reliable fix; IP bypass is fragile).
