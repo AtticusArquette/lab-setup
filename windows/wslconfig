@@ -1,0 +1,12 @@
+﻿[wsl2]
+memory=8GB
+processors=4
+swap=4GB
+networkingMode=mirrored
+dnsTunneling=true
+autoProxy=true
+firewall=true
+
+[experimental]
+autoMemoryReclaim=gradual
+sparseVhd=true
