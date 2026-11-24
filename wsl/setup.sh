@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y build-essential git curl wget unzip ca-certificates jq dnsutils python3-pip python3-venv
+sudo apt install -y build-essential git curl wget unzip ca-certificates jq dnsutils keychain python3-pip python3-venv
 
 # Docker repo
 sudo install -m 0755 -d /etc/apt/keyrings
