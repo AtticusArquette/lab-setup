@@ -33,3 +33,7 @@
 
 ## Surfshark + Tailscale
 - Don't run both on Windows: Surfshark knocks Tailscale offline. Use one at a time (app bypass is the only reliable fix; IP bypass is fragile).
+
+## Defender + WSL performance
+- Find disk: Get-ChildItem HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss | Get-ItemProperty | Select DistributionName, BasePath
+- Add-MpPreference -ExclusionPath <BasePath>\ext4.vhdx ; Add-MpPreference -ExclusionProcess vmmemWSL
