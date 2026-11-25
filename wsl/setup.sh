@@ -21,3 +21,4 @@ sudo systemctl enable --now docker containerd
 mkdir -p ~/projects
 echo "Done. Run 'wsl --shutdown' in PowerShell, reopen Ubuntu, then: docker run hello-world"
 curl -fsSL https://claude.ai/install.sh | bash
+cp "$(dirname "$0")/dotfiles/vimrc" ~/.vimrc

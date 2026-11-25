@@ -1,0 +1,22 @@
+" ---- show what's invisible ----
+set list                              " show special characters...
+set listchars=tab:»·,trail:·,nbsp:␣   " ...tabs as »·, trailing spaces as ·
+set number                            " line numbers (matches error messages like 'line 49')
+set cursorline                        " highlight the current line
+set showmode                          " always show -- INSERT -- / -- VISUAL --
+set ruler                             " line and column in the corner
+
+" ---- indentation: spaces, never tabs ----
+set expandtab                         " Tab key inserts spaces
+set shiftwidth=4 tabstop=4 softtabstop=4
+set autoindent
+
+" YAML and HTML: 2-space indent. Python: 4 (PEP 8)
+autocmd FileType yaml,html,css,javascript setlocal shiftwidth=2 tabstop=2 softtabstop=2
+autocmd FileType python setlocal shiftwidth=4 tabstop=4 softtabstop=4
+
+" ---- quality of life ----
+syntax on
+filetype plugin indent on
+set hlsearch incsearch                " highlight search matches as you type
+set ignorecase smartcase              " case-insensitive search, unless you type a capital
