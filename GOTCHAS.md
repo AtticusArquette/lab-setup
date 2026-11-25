@@ -37,3 +37,5 @@
 ## Defender + WSL performance
 - Find disk: Get-ChildItem HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss | Get-ItemProperty | Select DistributionName, BasePath
 - Add-MpPreference -ExclusionPath <BasePath>\ext4.vhdx ; Add-MpPreference -ExclusionProcess vmmemWSL
+
+- Windows Tailscale service set to Manual (avoid clash with Surfshark). Start-Service Tailscale before using the tailnet from Windows.
