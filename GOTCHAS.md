@@ -39,3 +39,9 @@
 - Add-MpPreference -ExclusionPath <BasePath>\ext4.vhdx ; Add-MpPreference -ExclusionProcess vmmemWSL
 
 - Windows Tailscale service set to Manual (avoid clash with Surfshark). Start-Service Tailscale before using the tailnet from Windows.
+
+## Tailscale stuck "starting / NoState" after Surfshark
+- Fully disconnect + close Surfshark; disable its startup/auto-connect
+- Restart-Service Tailscale; if still stuck: Stop-Service -Force, kill tailscale*, Start-Service, tailscale up
+- Leftover Surfshark Wintun/WireGuard adapter still Up -> reboot
+- acornhouse container is unaffected (it has its own tailscaled)
