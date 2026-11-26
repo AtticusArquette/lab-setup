@@ -45,3 +45,8 @@
 - Restart-Service Tailscale; if still stuck: Stop-Service -Force, kill tailscale*, Start-Service, tailscale up
 - Leftover Surfshark Wintun/WireGuard adapter still Up -> reboot
 - acornhouse container is unaffected (it has its own tailscaled)
+
+## Hyper-V Ubuntu install
+- After install: eject ISO (Set-VMDvdDrive -Path $null) AND set boot to disk (Set-VMFirmware -FirstBootDevice (Get-VMHardDiskDrive ...)). Otherwise it reboots into the installer / can panic.
+- vmms service stopped = VMs and Default Switch invisible. Start-Service vmms; Set-Service vmms -StartupType Automatic
+- Linux Gen2 VMs need -SecureBootTemplate MicrosoftUEFICertificateAuthority
