@@ -52,3 +52,28 @@
 - Linux Gen2 VMs need -SecureBootTemplate MicrosoftUEFICertificateAuthority
 
 - VM SSH: username on acornvm is 'neighfox' (not nathaniel). 'Permission denied (publickey)' can mean WRONG USERNAME. Check the server log: sudo journalctl -u ssh. ~/.ssh/config Host entry sets User.
+
+## kind on WSL: pods fail with "too many open files"
+
+**Symptom:** a pod (Grafana's sidecars first, for us) crash-loops or never gets Ready, and its logs say
+`fsnotify: too many open files` or `failed to create fsnotify watcher`. Other pods start failing as more come up.
+
+**Cause:** every kind node is a container sharing the WSL kernel, and every pod that watches files
+uses inotify instances. The Linux default (`fs.inotify.max_user_instances=128`) runs out with a few
+dozen pods. WSL doesn't raise it.
+
+**Fix (persistent):**
+
+    sudo tee /etc/sysctl.d/99-kind.conf <<'CONF'
+    fs.inotify.max_user_instances=512
+    fs.inotify.max_user_watches=524288
+    CONF
+    sudo sysctl --system
+
+**Check:** `sysctl fs.inotify.max_user_instances fs.inotify.max_user_watches` → 512 / 524288.
+Existing failing pods need deleting (or wait for their restart) to pick it up.
+
+**Survives `wsl --shutdown`:** confirmed 12 Dec 2026. systemd in the Ubuntu distro applies
+`/etc/sysctl.d/` at boot. All WSL distros share one kernel, so this also covers Docker Desktop's
+distro, where the kind nodes run. Catch: it's only applied once Ubuntu boots. If Docker Desktop
+starts kind before you open an Ubuntu terminal, pods may briefly see 128 and restart once.
